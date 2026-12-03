@@ -55,7 +55,7 @@ pipeline {
                     imageName: 'lib-react-jenkin', 
                     imageTag: 'v1.0.0',
                     dockerfile: "lib.Dockerfile" ,
-                    template: "react.Dockerfile"
+                    template: "docker/reactjs.Dockerfile"
                 )
                 
                }
