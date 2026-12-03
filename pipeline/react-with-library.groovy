@@ -5,7 +5,8 @@ pipeline {
         stage('Code Checkout') {
             steps {
                 // git clone url branch:master
-                git 'https://github.com/Meanborey/devopsdeploy-reactjs'
+                git branch: 'main',
+                    url: 'https://github.com/Meanborey/devopsdeploy-reactjs'
             }
         }
 
