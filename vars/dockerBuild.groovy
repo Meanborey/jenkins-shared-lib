@@ -1,13 +1,35 @@
-def call(Map config = [:]) {
+// dockerBuild.groovy 
+// TODO: Add project detector class from src 
+def call(Map config = [:]){
     def imageName = config.imageName
-    def imageTag = config.imageTag
-    def dockerfile = config.dockerfile
-    def template = config.template
+    def imageTag = config.imageTag ?: "1.0.${env.BUILD_NUMBER}"
+    def dockerfile = config.dockerfile ?: 'Dockerfile'
+    def template = config.template // dockerfile stored in lib ex. spring.Dockerfile 
 
-    if (!imageName || !imageTag || !dockerfile || !template) {
-        error 'dockerBuild requires imageName, imageTag, dockerfile, and template'
+    if(!imageName){
+        error "ImageName is required! "
+    }
+    //
+    if(!fileExists(dockerfile) && template){
+
+        //template (spring.Dockerfile, react.Dockerfile)
+        def content = libraryResource("docker/${template}")
+        // create a file inside the workspace 
+        writeFile(
+            file: dockerfile,
+            text: content  
+        )
     }
 
-    writeFile file: dockerfile, text: libraryResource(template)
-    return docker.build("${imageName}:${imageTag}", "-f ${dockerfile} .")
+    if(!fileExists(dockerfile)){
+        error "${dockerfile} is NOT FOUND!! "
+    }
+    def fullImageName = "${imageName}:${imageTag}"
+    sh """
+    docker build -t ${fullImageName} -f ${dockerfile} .
+    """
+
+    echo "Docker image built: ${fullImageName}"
+    return fullImageName
+
 }
