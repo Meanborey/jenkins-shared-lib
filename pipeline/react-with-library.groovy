@@ -4,8 +4,7 @@ pipeline {
     stages {
         stage('Code Checkout') {
             steps {
-                // git clone url branch:master
-                git branch: 'main', url: 'https://github.com/keoKAY/spring-sample-product-jpa.git'
+                git branch: 'main', url: 'https://github.com/Meanborey/spring-sample-product-jpa'
             }
         }
         stage('Project Detection') {
@@ -19,7 +18,7 @@ pipeline {
         }
         stage("Code Scan V2"){
             when{
-                expression{ false }
+                expression{ true }
             }
             environment {
                 scannerHome= tool 'sonar-scanner' 
@@ -58,14 +57,14 @@ pipeline {
         
         stage("Build"){
             when{
-                expression{ false }
+                expression{ true }
             }
             steps{
                script{
                 def imageName = dockerBuild(
                     imageName: 'lib-spring-jenkin',
                     imageTag: 'v1.0.0',
-                    dockerfile: "lib.Dockerfile" ,
+                    dockerfile: "spring.Dockerfile",
                     template: "spring.Dockerfile"
                 )
                 

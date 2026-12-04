@@ -10,7 +10,7 @@ def call(Map config = [:]){
         error "ImageName is required! "
     }
     //
-    if(!fileExists(dockerfile) && template){
+    if(template){
 
         //template (spring.Dockerfile, react.Dockerfile)
         def content = libraryResource("docker/${template}")
